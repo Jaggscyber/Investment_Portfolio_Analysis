@@ -1,0 +1,42 @@
+:root, #root, body, html {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100vw;
+  height: 100vh;
+  text-align: left !important;
+  overflow: hidden !important; 
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #333;
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: row; 
+  width: 100vw;
+  height: 100vh;
+}
+
+.left-panel {
+  width: 420px; /* Widened slightly to fit 2 columns nicely */
+  min-width: 420px; 
+  height: 100vh;
+  background-color: #f8f9fa;
+  border-right: 1px solid #ddd;
+  padding: 24px;
+  overflow-y: auto; 
+}
+
+.right-panel {
+  flex: 1; 
+  height: 100vh; 
+  background-color: #ffffff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column; 
+  overflow: hidden; 
+}

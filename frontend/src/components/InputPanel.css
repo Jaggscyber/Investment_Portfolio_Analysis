@@ -1,0 +1,85 @@
+.input-wrapper h2 {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  color: #000000;
+}
+
+.input-wrapper form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; 
+}
+
+/* NEW: Side-by-side row wrapper */
+.form-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.form-row .form-group {
+  flex: 1; /* Makes columns exactly equal width */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  color: #000000;
+  width: 100%;
+  box-sizing: border-box; /* Ensures padding doesn't overflow */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #0066cc;
+}
+
+.error-box {
+  background-color: #fee2e2;
+  color: #dc2626;
+  padding: 10px;
+  border: 1px solid #f87171;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.input-wrapper button {
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 24px; /* Added extra bottom margin so it doesn't clip */
+  transition: background-color 0.2s;
+}
+
+.input-wrapper button:hover {
+  background-color: #005bb5;
+}
+
+.input-wrapper button:disabled {
+  background-color: #a0c4e8;
+  cursor: not-allowed;
+}

@@ -1,0 +1,124 @@
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+.results-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 20px; /* INCREASED GAP: Pushes the cards and table apart clearly */
+  overflow: hidden;
+}
+
+/* Header section */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.results-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.btn-export {
+  background-color: transparent;
+  color: #0066cc;
+  border: 1px solid #0066cc;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-export:hover {
+  background-color: #f0f7ff;
+}
+
+/* Metric Cards */
+.metrics-grid {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0; 
+}
+
+.metric-card {
+  flex: 1;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.metric-card small {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.metric-card strong {
+  font-size: 1.25rem;
+  color: #111;
+}
+
+.table-container {
+  max-height: 520px; /* Approx height for header + 12 rows. Adjust slightly if needed */ 
+  overflow-x: auto; /* Enables Left/Right scrolling */
+  overflow-y: auto; /* Enables Up/Down scrolling */
+  
+  border: 1px solid #d1d5db; 
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  min-width: max-content; 
+  border-collapse: collapse;
+  text-align: left;
+}le {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 10px 14px; 
+  border-bottom: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0; 
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Removes right border on the very last column */
+th:last-child, td:last-child {
+  border-right: none;
+}
+
+/* Sticky Header inside the box */
+th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #444;
+  position: sticky;
+  top: 0; 
+  z-index: 10;
+  box-shadow: 0 1px 0 #e0e0e0; 
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
