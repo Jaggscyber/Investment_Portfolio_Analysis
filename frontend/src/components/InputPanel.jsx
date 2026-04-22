@@ -98,11 +98,11 @@ export default function InputPanel({ onResult }) {
         {/* ROW 3 */}
         <div className="form-row">
           <div className="form-group">
-            <label>Base Amount (₹)</label>
+            <label>Base Amount (Rs.)</label>
             <input type="number" name="base_amount" value={form.base_amount} onChange={handleChange} placeholder="in Rs." min="1" required />
           </div>
           <div className="form-group">
-            <label>Step-Up (₹)</label>
+            <label>Step-Up (Rs.)</label>
             <input type="number" name="step_amount" value={form.step_amount} onChange={handleChange} placeholder="in Rs." min="0" required />
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function InputPanel({ onResult }) {
             <input type="number" name="cycle_years" value={form.cycle_years} onChange={handleChange} placeholder="" min="1" required />
           </div>
           <div className="form-group">
-            <label>Anchor Day (1–28)</label>
+            <label>SIP Day (1–31)</label>
             <input type="number" name="anchor_day" value={form.anchor_day} onChange={handleChange} placeholder="" min="1" max="31" required />
           </div>
         </div>

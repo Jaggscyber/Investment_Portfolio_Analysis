@@ -12,15 +12,14 @@ export default function OutputPanel({ result }) {
   function exportCSV() {
     if (!result || !result.ledger) return;
     
-    // Updated headers to match your Excel screenshot
     const headers = [
       "txn_id", "user_id", "investor_name", "stock_name", "target_date", 
       "actual_invest_date", "anchor_day", "is_anniversary", "deposit_amount", 
       "share_price", "pocket_before", "total_available", "shares_bought", 
-      "money_spent", "pocket_remaining", "total_shares_acquired"
+      "money_spent", "pocket_remaining", "total_shares_acquired",
+      "bonus_shares_received", "total_bonus_shares"
     ];
 
-    // Updated rows to map all the new fields
     const rows = result.ledger.map(row => [
       row.txn_id,
       row.user_id,
@@ -37,7 +36,9 @@ export default function OutputPanel({ result }) {
       row.shares_bought,
       row.money_spent,
       row.pocket_remaining,
-      row.total_shares_acquired
+      row.total_shares_acquired,
+      row.bonus_shares_received ?? 0,
+      row.total_bonus_shares ?? 0,
     ]);
 
     const csvContent = [
@@ -56,6 +57,22 @@ export default function OutputPanel({ result }) {
     URL.revokeObjectURL(url);
   }
 
+  const s = result.summary;
+  const g = s.gains || {};
+  const isProfit = s.profit_loss >= 0;
+
+  let bonusCount = 0;
+  let bonusRatios = new Set();
+  
+  result.ledger.forEach(row => {
+    if (row.bonus_events && row.bonus_events.length > 0) {
+      bonusCount += row.bonus_events.length;
+      row.bonus_events.forEach(ev => bonusRatios.add(ev.ratio));
+    }
+  });
+
+  const ratioDisplay = bonusRatios.size > 0 ? Array.from(bonusRatios).join(', ') : 'N/A';
+
   return (
     <div className="results-wrapper">
       
@@ -69,18 +86,57 @@ export default function OutputPanel({ result }) {
       <div className="metrics-grid">
         <div className="metric-card">
           <small>Total Invested</small>
-          <strong>Rs. {result.summary.total_invested_amount}</strong>
+          <strong>₹{s.total_invested_amount.toLocaleString()}</strong>
         </div>
         <div className="metric-card">
           <small>Portfolio Value</small>
-          <strong>Rs. {result.summary.total_portfolio_value}</strong>
+          <strong>₹{s.total_portfolio_value.toLocaleString()}</strong>
         </div>
         <div className="metric-card">
           <small>Total Shares</small>
-          <strong>{result.summary.total_shares_acquired}</strong>
+          <strong>{s.total_shares_acquired.toLocaleString()}</strong>
+        </div>
+        <div className="metric-card">
+          <small>{isProfit ? "Total Profit" : "Total Loss"}</small>
+          <strong>{isProfit ? "+" : ""}Rs.{s.profit_loss.toLocaleString()}</strong>
+          <span className="metric-pct">
+            {isProfit ? "▲" : "▼"} {Math.abs(s.profit_loss_pct)}%
+          </span>
         </div>
       </div>
 
+      {g && (
+        <div className="gains-grid">
+          <div className="gains-item">
+            <span className="gains-label">Avg Cost / Share</span>
+            <span className="gains-value">Rs.{g.effective_cost_per_share?.toLocaleString() ?? 0}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">Current Price</span>
+            <span className="gains-value">Rs.{g.current_value_per_share?.toLocaleString() ?? 0}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">SIP Shares</span>
+            <span className="gains-value">{g.total_sip_shares?.toLocaleString() ?? 0}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">Bonus Given</span>
+            <span className="gains-value">{bonusCount}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">Bonus Shares</span>
+            <span className="gains-value">{g.total_bonus_shares?.toLocaleString() ?? 0}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">Ratio</span>
+            <span className="gains-value">{ratioDisplay}</span>
+          </div>
+          <div className="gains-item">
+            <span className="gains-label">Bonus Value</span>
+            <span className="gains-value">Rs.{g.bonus_value?.toLocaleString() ?? 0}</span>
+          </div>
+        </div>
+      )}
 
       <div className="table-container">
         <table>
@@ -102,6 +158,8 @@ export default function OutputPanel({ result }) {
               <th>money_spent</th>
               <th>pocket_remaining</th>
               <th>total_shares_acquired</th>
+              <th>bonus_shares_received</th>
+              <th>total_bonus_shares</th>
             </tr>
           </thead>
           <tbody>
@@ -123,6 +181,8 @@ export default function OutputPanel({ result }) {
                 <td>{row.money_spent}</td>
                 <td>{row.pocket_remaining}</td>
                 <td>{row.total_shares_acquired}</td>
+                <td>{row.bonus_shares_received ?? 0}</td>
+                <td>{row.total_bonus_shares ?? 0}</td>
               </tr>
             ))}
           </tbody>

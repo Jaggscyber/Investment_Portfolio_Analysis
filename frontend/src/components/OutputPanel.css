@@ -12,11 +12,10 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: 20px; /* INCREASED GAP: Pushes the cards and table apart clearly */
+  gap: 20px;
   overflow: hidden;
 }
 
-/* Header section */
 .results-header {
   display: flex;
   justify-content: space-between;
@@ -45,7 +44,6 @@
   background-color: #f0f7ff;
 }
 
-/* Metric Cards */
 .metrics-grid {
   display: flex;
   gap: 16px;
@@ -59,6 +57,9 @@
   border-radius: 6px;
   padding: 16px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .metric-card small {
@@ -66,7 +67,6 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   color: #666;
-  margin-bottom: 8px;
 }
 
 .metric-card strong {
@@ -74,11 +74,46 @@
   color: #111;
 }
 
+.metric-card .metric-pct {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.gains-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  flex-shrink: 0;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.gains-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gains-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #888;
+  font-weight: 600;
+}
+
+.gains-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
 .table-container {
-  max-height: 520px; /* Approx height for header + 12 rows. Adjust slightly if needed */ 
-  overflow-x: auto; /* Enables Left/Right scrolling */
-  overflow-y: auto; /* Enables Up/Down scrolling */
-  
+  max-height: 520px;
+  overflow-x: auto;
+  overflow-y: auto;
   border: 1px solid #d1d5db; 
   border-radius: 8px;
   background-color: #fff;
@@ -89,10 +124,7 @@ table {
   min-width: max-content; 
   border-collapse: collapse;
   text-align: left;
-}le {
   width: 100%;
-  border-collapse: collapse;
-  text-align: left;
 }
 
 th, td {
@@ -103,12 +135,10 @@ th, td {
   white-space: nowrap;
 }
 
-/* Removes right border on the very last column */
 th:last-child, td:last-child {
   border-right: none;
 }
 
-/* Sticky Header inside the box */
 th {
   background-color: #f8f9fa;
   font-weight: 600;
