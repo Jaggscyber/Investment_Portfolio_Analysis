@@ -48,6 +48,11 @@ export default function InputPanel({ onResult }) {
       }
 
       const data = await res.json();
+      
+      if (!form.user_id && data.summary && data.summary.user_id) {
+        setForm(prevForm => ({ ...prevForm, user_id: data.summary.user_id }));
+      }
+
       onResult(data);
     } catch (err) {
       setError(err.message);
@@ -69,7 +74,7 @@ export default function InputPanel({ onResult }) {
           </div>
           <div className="form-group">
             <label>User ID</label>
-            <input name="user_id" value={form.user_id} onChange={handleChange} placeholder="User ID" required />
+            <input name="user_id" value={form.user_id} onChange={handleChange} placeholder="Unique ID" />
           </div>
         </div>
 

@@ -124,27 +124,15 @@ def calculate_portfolio_gains(
 
     absolute_gain = round(total_wealth - total_invested, 2)
  
-    gain_pct = round(
-        (absolute_gain / total_invested * 100) if total_invested > 0 else 0.0,
-        2
-    )
+    gain_pct = round((absolute_gain / total_invested * 100) if total_invested > 0 else 0.0,2)
 
     bonus_value = round(total_bonus_shares * current_price, 2)
  
-    bonus_gain_pct = round(
-        (bonus_value / total_invested * 100) if total_invested > 0 else 0.0,
-        2
-    )
+    bonus_gain_pct = round((bonus_value / total_invested * 100) if total_invested > 0 else 0.0,2)
 
-    effective_cost_per_share = round(
-        total_invested / total_sip_shares if total_sip_shares > 0 else 0.0,
-        2
-    )
+    effective_cost_per_share = round(total_invested / total_sip_shares if total_sip_shares > 0 else 0.0,2)
 
-    wealth_multiple = round(
-        total_wealth / total_invested if total_invested > 0 else 1.0,
-        2
-    )
+    wealth_multiple = round(total_wealth / total_invested if total_invested > 0 else 1.0, 2)
  
     total_shares_all = total_sip_shares + total_bonus_shares
  
@@ -184,7 +172,8 @@ def calculate_portfolio_summary(
  
     last_row = ledger_rows[-1]
     total_sip_shares   = last_row["total_shares_acquired"]  # SIP shares only
-    total_bonus_shares = last_row.get("total_bonus_shares", 0)  # bonus shares (default 0 for backward compat)
+    # bonus shares (default 0 for backward compat)
+    total_bonus_shares = last_row.get("total_bonus_shares", 0)  
     total_all_shares   = total_sip_shares + total_bonus_shares
  
     final_pocket = last_row["pocket_remaining"]

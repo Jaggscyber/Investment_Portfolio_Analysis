@@ -1,6 +1,10 @@
+import React, { useState } from "react";
 import "./OutputPanel.css";
+import ChatPanel from './ChatPanel';
 
 export default function OutputPanel({ result }) {
+  const [isChatOpen, setIsChatOpen] = useState(false); 
+
   if (!result) {
     return (
       <div className="empty-state">
@@ -42,9 +46,7 @@ export default function OutputPanel({ result }) {
     ]);
 
     const csvContent = [
-      headers.join(","), 
-      ...rows.map(r => r.join(","))
-    ].join("\n");
+      headers.join(","),rows.map(r => r.join(","))].join("\n");
 
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -62,35 +64,40 @@ export default function OutputPanel({ result }) {
   const isProfit = s.profit_loss >= 0;
 
   let bonusCount = 0;
-  let bonusRatios = new Set();
+  let lastRatio = 'N/A';
   
   result.ledger.forEach(row => {
     if (row.bonus_events && row.bonus_events.length > 0) {
       bonusCount += row.bonus_events.length;
-      row.bonus_events.forEach(ev => bonusRatios.add(ev.ratio));
+      row.bonus_events.forEach(ev => {
+        lastRatio = ev.ratio;
+      });
     }
   });
-
-  const ratioDisplay = bonusRatios.size > 0 ? Array.from(bonusRatios).join(', ') : 'N/A';
 
   return (
     <div className="results-wrapper">
       
       <div className="results-header">
         <h3>Investor Plan</h3>
-        <button className="btn-export" onClick={exportCSV}>
-          Export as CSV
-        </button>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button className="btn-chat" onClick={() => setIsChatOpen(true)}>
+            Chat
+          </button>
+          <button className="btn-export" onClick={exportCSV}>
+            Export as CSV
+          </button>
+        </div>
       </div>
 
       <div className="metrics-grid">
         <div className="metric-card">
           <small>Total Invested</small>
-          <strong>₹{s.total_invested_amount.toLocaleString()}</strong>
+          <strong>Rs.{s.total_invested_amount.toLocaleString()}</strong>
         </div>
         <div className="metric-card">
           <small>Portfolio Value</small>
-          <strong>₹{s.total_portfolio_value.toLocaleString()}</strong>
+          <strong>Rs.{s.total_portfolio_value.toLocaleString()}</strong>
         </div>
         <div className="metric-card">
           <small>Total Shares</small>
@@ -129,7 +136,7 @@ export default function OutputPanel({ result }) {
           </div>
           <div className="gains-item">
             <span className="gains-label">Ratio</span>
-            <span className="gains-value">{ratioDisplay}</span>
+            <span className="gains-value">{lastRatio}</span>
           </div>
           <div className="gains-item">
             <span className="gains-label">Bonus Value</span>
@@ -188,7 +195,27 @@ export default function OutputPanel({ result }) {
           </tbody>
         </table>
       </div>
-      
+
+      <div 
+        className="chat-modal-overlay" 
+        style={{ display: isChatOpen ? 'flex' : 'none' }} 
+        onClick={() => setIsChatOpen(false)}
+      >
+        <div onClick={(e) => e.stopPropagation()}>
+          <ChatPanel
+            userId={s.user_id}userId={s.user_id}
+            stockName={s.stock_name}
+            portfolioProfitPct={s.profit_loss_pct}
+            currentPrice={s.current_live_share_price}
+            portfolioValue={s.total_portfolio_value}
+            totalInvested={s.total_invested_amount}
+            baseAmount={s.base_amount}  
+            stepAmount={s.step_amount}  
+            cycleYears={s.cycle_years}  
+            onClose={() => setIsChatOpen(false)}
+          />
+        </div>
+      </div>
     </div>
   );
 }
